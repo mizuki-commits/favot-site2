@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料の場づくり診断（約1分）｜場づくり編集室 FAVOT</title>
+<meta name="description" content="6つの質問で、あなたの場のいまの状態（5段階）と最初に手をつけるべきポイントがわかります。連絡先の入力は不要です。">
+<link rel="canonical" href="https://tekne.jp/favot/diagnosis.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.diag-wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}
+.diag-box{background:var(--white);border:1px solid var(--hairline);border-radius:var(--radius);padding:38px;box-shadow:var(--shadow)}
+.diag-progress{height:5px;background:var(--paper-2);border-radius:99px;margin-bottom:26px;overflow:hidden}
+.diag-progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .35s ease}
+.diag-q{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.7}
+.diag-axis{font-size:11.5px;color:var(--teal);font-weight:700;letter-spacing:.16em;margin-bottom:20px}
+.diag-opts{display:grid;gap:10px}
+.diag-opt{text-align:left;background:var(--paper);border:1.5px solid var(--hairline);border-radius:12px;padding:15px 18px;font-size:14.5px;font-weight:500;cursor:pointer;font-family:var(--font-body);transition:border-color .15s,background .15s,transform .15s;color:var(--ink)}
+.diag-opt:hover{border-color:var(--teal);background:var(--teal-tint);transform:translateX(4px)}
+.diag-count{font-size:12px;color:var(--ink-faint);margin-bottom:10px;letter-spacing:.1em}
+.diag-result h2{font-size:24px;margin-bottom:4px}
+.diag-level{display:inline-block;background:var(--orange);color:var(--ink);font-weight:900;font-size:14px;padding:5px 18px;border-radius:999px;margin-bottom:18px}
+.diag-cols{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center;margin:18px 0}
+@media(max-width:640px){.diag-cols{grid-template-columns:1fr;justify-items:center}}
+.diag-kv{font-size:14px;margin-bottom:10px}
+.diag-kv b{color:var(--teal-deep)}
+.diag-restart{background:none;border:none;color:var(--ink-faint);font-size:13px;text-decoration:underline;cursor:pointer;margin-top:16px;font-family:var(--font-body)}
+.diag-note{font-size:12px;color:var(--ink-faint);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header>
+  <div class="header-in">
+    <a class="logo" href="index.html">FAVOT<small>場づくり編集室</small></a>
+    <nav class="main-nav" aria-label="メインナビゲーション">
+      <a href="index.html#about">FAVOTとは</a>
+      <a href="cases.html">実例集</a>
+      <a href="blog.html">読みもの</a>
+      <a href="diagnosis.html" aria-current="page">無料診断</a>
+      <a href="whitepaper.html">資料</a>
+      <a class="header-cta" href="index.html#contact">相談する →</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-hero">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">FAVOT</a> ／ 無料の場づくり診断</p>
+    <h1>場づくり診断<span style="font-size:.5em;color:var(--ink-faint);font-family:var(--font-body);font-weight:500;margin-left:14px">6問・約1分・連絡先不要</span></h1>
+    <p class="lead">直感で答えてください。あなたの場のいまの状態（Lv.1〜5）、いちばんの強み、最初に手をつける軸がその場でわかります。</p>
+  </div>
+</div>
+
+<div class="diag-wrap">
+  <div class="diag-box">
+    <div class="diag-progress" aria-hidden="true"><i id="diagBar"></i></div>
+    <div id="diagBody" aria-live="polite"></div>
+  </div>
+  <p class="diag-note">回答内容はこの画面の中だけで処理され、送信・保存されません。</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="foot-logo">FAVOT</p><p style="margin-top:6px">運営：一般社団法人Regional Commons</p></div>
+      <nav aria-label="フッターナビゲーション">
+        <a href="index.html">トップ</a><a href="cases.html">実例集</a><a href="blog.html">読みもの</a><a href="whitepaper.html">資料請求</a><a href="privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 Regional Commons. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const AXES = ["構想","関係","企画","運営","発信"];
+  const QUESTIONS = [
+    {axis:0, q:"あなたの場・施設・イベントには、一言で説明できるコンセプトがありますか？",
+     opts:[["誰に聞かれても一言で説明できる",4],["言葉はあるが、人によって説明がバラバラ",3],["雰囲気はあるが、言語化されていない",2],["特に決まっていない",1]]},
+    {axis:1, q:"企業・学校・行政など、立場の違う相手と一緒に動かした企画はありますか？",
+     opts:[["複数の相手と継続的に一緒に動いている",4],["単発なら一緒にやったことがある",3],["声をかけたいが、接点がない",2],["自分たちだけで完結している",1]]},
+    {axis:2, q:"この1年で、新しい企画やプログラムを立ち上げましたか？",
+     opts:[["複数立ち上げ、続いているものもある",4],["1つ立ち上げた",3],["構想はあるが、形にできていない",2],["例年どおりの繰り返しだけ",1]]},
+    {axis:3, q:"いまの運営は、特定の一人がいなくなっても回りますか？",
+     opts:[["役割分担と引き継ぎの型があり、回る",4],["数人で分担しているが、型はない",3],["ほぼ一人に依存している",2],["その一人がすでに限界",1]]},
+    {axis:4, q:"開催の様子や成果を、外に向けて発信していますか？",
+     opts:[["定期的に発信し、反応も来ている",4],["ときどき発信している",3],["やっているが、ほぼ届いていない",2],["発信していない",1]]},
+    {axis:3, q:"協賛・会費・受託など、活動を続けるための収入の道筋はありますか？",
+     opts:[["複数の収入源があり、翌年度も見えている",4],["1つの財源に依存している",3],["毎年、予算集めに追われている",2],["収入の道筋がない",1]]}
+  ];
+  const LEVELS = [
+    {min:6,  name:"Lv.1 火起こし前", desc:"場の素材はあっても、まだ火がついていない状態。最初の一歩は「誰の、何のための場か」を一枚にまとめることです。"},
+    {min:10, name:"Lv.2 単発の火", desc:"個々の開催はできていますが、一回ごとに燃え尽きている状態。次に残す設計を企画に組み込みましょう。"},
+    {min:14, name:"Lv.3 続く焚き火", desc:"場として機能し始めています。ここからは属人化と財源が壁になります。仕組み化に投資する時期です。"},
+    {min:18, name:"Lv.4 灯台", desc:"人が集まり続ける場になっています。関係の編集を広げれば、地域や業界に波及する場に育ちます。"},
+    {min:22, name:"Lv.5 生態系", desc:"関係と価値が生まれ続ける状態です。次の場を生み出す側として、ノウハウの資産化・事業化を検討できます。"}
+  ];
+  const RECO = [
+    {svc:"場の構想 × まるごとプロデュース", why:"コンセプトが固まると、他のすべてが速くなります。"},
+    {svc:"関係の編集 × アシストコース", why:"立場の違う相手との接点が、場の可能性を一気に広げます。"},
+    {svc:"企画の実装 × アシストコース", why:"小さくても新しい企画を一本立てると、場が動き出します。"},
+    {svc:"継続の仕組み化 × まるごとプロデュース", why:"体制と財源の設計が、来年のあなたを楽にします。"},
+    {svc:"発信の型づくり × アシストコース", why:"届いていないだけで、価値はすでにあります。"}
+  ];
+  const body=document.getElementById('diagBody');
+  const bar=document.getElementById('diagBar');
+  let idx=0, answers=[];
+  const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function renderQ(){
+    const item=QUESTIONS[idx];
+    bar.style.width=(idx/QUESTIONS.length*100)+'%';
+    body.innerHTML=
+      '<p class="diag-count">QUESTION '+(idx+1)+' ／ '+QUESTIONS.length+'</p>'+
+      '<p class="diag-q">'+esc(item.q)+'</p>'+
+      '<p class="diag-axis">診断軸：'+AXES[item.axis]+'</p>'+
+      '<div class="diag-opts">'+item.opts.map((o,i)=>'<button type="button" class="diag-opt" data-i="'+i+'">'+esc(o[0])+'</button>').join('')+'</div>';
+    body.querySelectorAll('.diag-opt').forEach(btn=>btn.addEventListener('click',()=>{
+      answers.push({axis:item.axis,score:item.opts[+btn.dataset.i][1]});
+      idx++; idx<QUESTIONS.length?renderQ():renderResult();
+    }));
+    body.querySelector('.diag-opt').focus({preventScroll:true});
+  }
+
+  function radarSVG(scores){
+    const cx=115,cy=115,R=88,N=5;
+    const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+    let grid='';
+    for(let g=1;g<=4;g++){
+      grid+='<polygon points="'+Array.from({length:N},(_,i)=>pt(i,R*g/4).join(',')).join(' ')+'" fill="none" stroke="#EAE0C9" stroke-width="1"/>';
+    }
+    const axes=Array.from({length:N},(_,i)=>{
+      const[x,y]=pt(i,R),[lx,ly]=pt(i,R+17);
+      return'<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#EAE0C9"/>'+
+      '<text x="'+lx+'" y="'+(ly+4)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#26335D">'+AXES[i]+'</text>';
+    }).join('');
+    const poly=Array.from({length:N},(_,i)=>pt(i,R*scores[i]/4).join(',')).join(' ');
+    return'<svg viewBox="0 0 230 230" width="230" role="img" aria-label="5軸の診断レーダーチャート">'+grid+axes+
+      '<polygon points="'+poly+'" fill="rgba(22,138,154,.22)" stroke="#1F9EBF" stroke-width="2"/></svg>';
+  }
+
+  function renderResult(){
+    bar.style.width='100%';
+    const sums=[0,0,0,0,0],cnts=[0,0,0,0,0];let total=0;
+    answers.forEach(a=>{sums[a.axis]+=a.score;cnts[a.axis]++;total+=a.score});
+    const axisScores=sums.map((s,i)=>cnts[i]?s/cnts[i]:1);
+    const level=[...LEVELS].reverse().find(l=>total>=l.min)||LEVELS[0];
+    let hi=0,lo=0;
+    axisScores.forEach((v,i)=>{if(v>axisScores[hi])hi=i;if(v<axisScores[lo])lo=i});
+    const reco=RECO[lo];
+    const prefill=encodeURIComponent('【場づくり診断の結果】'+level.name+'／強み：'+AXES[hi]+'／課題軸：'+AXES[lo]);
+    body.innerHTML=
+      '<div class="diag-result">'+
+      '<span class="diag-level">'+esc(level.name)+'</span>'+
+      '<h2>あなたの場の、いまの状態</h2>'+
+      '<div class="diag-cols"><div>'+radarSVG(axisScores)+'</div><div>'+
+      '<p class="diag-kv" style="margin-bottom:14px">'+esc(level.desc)+'</p>'+
+      '<p class="diag-kv"><b>いちばんの強み：</b>'+AXES[hi]+'</p>'+
+      '<p class="diag-kv"><b>最初に手をつける軸：</b>'+AXES[lo]+'</p>'+
+      '<p class="diag-kv"><b>おすすめの入り口：</b>'+esc(reco.svc)+'<br><span style="font-size:13px;color:var(--ink-soft)">'+esc(reco.why)+'</span></p>'+
+      '</div></div>'+
+      '<p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:18px">この結果をもとに、具体的な進め方を無料でご相談いただけます。診断結果はフォームに引き継がれます。</p>'+
+      '<a class="btn btn-primary" href="index.html#contact" id="toContact">この結果で相談する →</a> '+
+      '<a class="btn btn-ghost" href="whitepaper.html" style="margin-left:8px">資料で検討する</a>'+
+      '<br><button type="button" class="diag-restart" id="restart">最初からやり直す</button>'+
+      '</div>';
+    document.getElementById('restart').addEventListener('click',()=>{idx=0;answers=[];renderQ()});
+    document.getElementById('toContact').addEventListener('click',e=>{
+      try{sessionStorage.setItem('favotDiag',decodeURIComponent(prefill))}catch(_){/* private mode */}
+    });
+  }
+  renderQ();
+
+  // prefill on index handled there via sessionStorage
+})();
+</script>
+</body>
+</html>

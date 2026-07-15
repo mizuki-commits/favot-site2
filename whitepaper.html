@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料請求｜場づくり編集室 FAVOT</title>
+<meta name="description" content="FAVOTのサービス全体像・進め方・費用の考え方をまとめた資料をお送りします。相談前の社内検討にご利用ください。">
+<link rel="canonical" href="https://tekne.jp/favot/whitepaper.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wp-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start;margin-top:12px}
+@media(max-width:860px){.wp-grid{grid-template-columns:1fr}}
+.wp-cover{background:var(--ink);border-radius:var(--radius);padding:44px 36px;color:var(--paper);position:relative;overflow:hidden}
+.wp-cover::after{content:"編";position:absolute;right:-24px;bottom:-70px;font-family:var(--font-display);font-weight:800;font-size:220px;color:rgba(255,255,255,.05);line-height:1}
+.wp-cover .k{font-size:11px;letter-spacing:.24em;color:var(--orange);font-weight:700}
+.wp-cover h2{color:#fff;font-size:26px;margin:12px 0 8px}
+.wp-cover p{font-size:13px;color:#B9C1C8}
+.wp-list{list-style:none;margin-top:22px}
+.wp-list li{padding:9px 0 9px 26px;position:relative;font-size:14px;font-weight:500}
+.wp-list li::before{content:"✔";position:absolute;left:0;color:var(--teal);font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header>
+  <div class="header-in">
+    <a class="logo" href="index.html">FAVOT<small>場づくり編集室</small></a>
+    <nav class="main-nav" aria-label="メインナビゲーション">
+      <a href="index.html#about">FAVOTとは</a>
+      <a href="cases.html">実例集</a>
+      <a href="blog.html">読みもの</a>
+      <a href="diagnosis.html">無料診断</a>
+      <a href="whitepaper.html" aria-current="page">資料</a>
+      <a class="header-cta" href="index.html#contact">相談する →</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-hero">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">FAVOT</a> ／ 資料請求</p>
+    <h1>サービス資料のご請求</h1>
+    <p class="lead">「相談するほどではないが、まず社内で検討したい」という方向けに、FAVOTの全体像をまとめた資料をお送りします。</p>
+  </div>
+</div>
+
+<section style="padding-top:56px">
+  <div class="wrap wp-grid">
+    <div>
+      <div class="wp-cover">
+        <p class="k">SERVICE GUIDE</p>
+        <h2>場づくり編集室 FAVOT<br>サービス案内</h2>
+        <p>「集まる」を、資産に。— 場のプロによる一貫支援の全体像</p>
+      </div>
+      <ul class="wp-list">
+        <li>3つの依頼のかたち（まるごとプロデュース／アシスト／スポット）の比較と選び方</li>
+        <li>6段階の進め方と、各段階の成果物</li>
+        <li>二拠点（GYMLABO／タンガテーブル）での実践知</li>
+        <li>費用の考え方（規模別の組み立て方）</li>
+        <li>依頼前に整理しておくと良いことチェックリスト</li>
+      </ul>
+      <p style="font-size:12px;color:var(--ink-faint);margin-top:16px">※ 資料はメールでお送りします。しつこい営業は行いません。</p>
+    </div>
+    <form class="f" data-favot-form="資料請求" novalidate>
+      <p class="form-msg" role="status"></p>
+      <div class="field"><label for="w-org">会社名・団体名<span class="req">必須</span></label><input id="w-org" name="org" type="text" required autocomplete="organization"></div>
+      <div class="field"><label for="w-name">お名前<span class="req">必須</span></label><input id="w-name" name="name" type="text" required autocomplete="name"></div>
+      <div class="field"><label for="w-email">メールアドレス<span class="req">必須</span></label><input id="w-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="w-interest">関心のある領域（任意）</label>
+        <select id="w-interest" name="interest">
+          <option value="">選択してください</option>
+          <option>まるごとプロデュース</option><option>アシストコース</option><option>スポット依頼</option><option>全体を知りたい</option>
+        </select>
+      </div>
+      <div class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" required><span><a href="privacy.html">プライバシーポリシー</a>に同意のうえ送信します。入力情報は資料送付とご案内の目的にのみ利用します。</span></label>
+      <button class="btn btn-primary" type="submit" style="width:100%">資料を請求する →</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="foot-logo">FAVOT</p><p style="margin-top:6px">運営：一般社団法人Regional Commons</p></div>
+      <nav aria-label="フッターナビゲーション">
+        <a href="index.html">トップ</a><a href="cases.html">実例集</a><a href="blog.html">読みもの</a><a href="diagnosis.html">無料診断</a><a href="privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 Regional Commons. All rights reserved.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
